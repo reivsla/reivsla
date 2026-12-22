@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reivsla Development — Modern yazılım geliştirme, web ve ürün deneyimleri. Portföy ve çözümler." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>Reivsla Development — Yazılım & Ürün Stüdyosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Noise overlay for texture -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">R</span>
+        <span class="logo-text">Reivsla</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#work" class="nav-link">Portföy</a>
+        <a href="#services" class="nav-link">Hizmetler</a>
+        <a href="#about" class="nav-link">Hakkımızda</a>
+        <a href="#contact" class="nav-link">İletişim</a>
+        <a href="admin.html" class="nav-link nav-admin">Admin</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas" class="hero-canvas"></canvas>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Yazılım Stüdyosu</p>
+        <h1 class="hero-title">
+          <span class="line">Reivsla</span>
+          <span class="line accent">Development</span>
+        </h1>
+        <p class="hero-subtitle">
+          Kodun sınırlarını zorlayan, ürün deneyimini öne çıkaran<br />
+          modern yazılım ve web çözümleri.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Portföyü İncele</a>
+          <a href="#contact" class="btn btn-ghost">Proje Konuşalım</a>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <span>Kaydır</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Seçili İşler</p>
+          <h2 class="section-title">Portföy</h2>
+        </div>
+        <div class="work-grid" id="workGrid">
+          <!-- Projects injected by JS from localStorage or defaults -->
+        </div>
+        <div class="work-footer">
+          <a href="portfolio.html" class="btn btn-outline">Tüm Projeleri Gör</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Neler Yapıyoruz</p>
+          <h2 class="section-title">Hizmetler</h2>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Web Uygulamaları</h3>
+            <p>React, Next.js ve modern stack ile yüksek performanslı, ölçeklenebilir web ürünleri.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>UI / UX & Tasarım Sistemleri</h3>
+            <p>Kullanıcı odaklı arayüzler, tutarlı tasarım sistemleri ve erişilebilir deneyimler.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Backend & API</h3>
+            <p>Node.js, güvenli API’ler, veritabanı mimarisi ve bulut altyapısı.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </div>
+            <h3>Performans & Optimizasyon</h3>
+            <p>Core Web Vitals, SEO, erişilebilirlik ve production seviyesinde kalite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-content">
+          <p class="section-eyebrow">Stüdyo</p>
+          <h2 class="section-title">Hakkımızda</h2>
+          <p class="about-text">
+            Reivsla Development, yazılımı sadece kod olarak değil, deneyim olarak ele alan bir stüdyodur.
+            Temiz mimari, dikkatli tasarım ve ölçülebilir sonuçlar üzerine çalışıyoruz.
+          </p>
+          <p class="about-text">
+            Küçük ekipler ve startup’larla yakın işbirliği içinde, fikirden canlı ürüne kadar uçtan uca çözümler üretiyoruz.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-num" data-count="40">0</span>+
+              <span class="stat-label">Proje</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-count="5">0</span>+
+              <span class="stat-label">Yıl</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-count="98">0</span>%
+              <span class="stat-label">Memnuniyet</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-card">
+            <span class="mono">const</span> approach = {<br />
+            &nbsp;&nbsp;focus: <span class="string">"ürün"</span>,<br />
+            &nbsp;&nbsp;quality: <span class="string">"production"</span>,<br />
+            &nbsp;&nbsp;speed: <span class="string">"ölçülü"</span><br />
+            };
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Birlikte Çalışalım</p>
+          <h2 class="section-title">İletişim</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>Yeni bir ürün, yeniden tasarım veya teknik danışmanlık için yazın. Genellikle 24 saat içinde dönüş yapıyoruz.</p>
+            <a href="mailto:hello@reivsla.dev" class="contact-email">hello@reivsla.dev</a>
+            <div class="socials">
+              <a href="#" aria-label="GitHub">GitHub</a>
+              <a href="#" aria-label="LinkedIn">LinkedIn</a>
+              <a href="#" aria-label="X">X</a>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <label for="name">İsim</label>
+              <input type="text" id="name" name="name" required placeholder="Adınız" />
+            </div>
+            <div class="form-row">
+              <label for="email">E-posta</label>
+              <input type="email" id="email" name="email" required placeholder="ornek@email.com" />
+            </div>
+            <div class="form-row">
+              <label for="message">Mesaj</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Projeniz hakkında kısaca..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">R</span>
+        <span>Reivsla Development</span>
+      </div>
+      <p class="footer-copy">© 2025–2026 Reivsla Development. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/three-hero.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

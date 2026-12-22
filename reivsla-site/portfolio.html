@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reivsla Development Portföy — Seçili yazılım ve ürün projeleri." />
+  <title>Portföy — Reivsla Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="header scrolled" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">R</span>
+        <span class="logo-text">Reivsla</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="index.html#work" class="nav-link">Portföy</a>
+        <a href="index.html#services" class="nav-link">Hizmetler</a>
+        <a href="index.html#about" class="nav-link">Hakkımızda</a>
+        <a href="index.html#contact" class="nav-link">İletişim</a>
+        <a href="admin.html" class="nav-link nav-admin">Admin</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-eyebrow">Tüm İşler</p>
+        <h1>Portföy</h1>
+        <p>Seçili ürünler, web uygulamaları ve sistemler. Her proje production seviyesinde teslim edilmiştir.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">Tümü</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="design">Design</button>
+          <button class="filter-btn" data-filter="backend">Backend</button>
+          <button class="filter-btn" data-filter="mobile">Mobile</button>
+        </div>
+        <div class="work-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">R</span>
+        <span>Reivsla Development</span>
+      </div>
+      <p class="footer-copy">© 2025–2026 Reivsla Development. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("portfolioGrid");
+      const filterBar = document.getElementById("filterBar");
+      let currentFilter = "all";
+
+      function render() {
+        const projects = getProjects().filter(
+          (p) => currentFilter === "all" || p.category === currentFilter
+        );
+        grid.innerHTML = projects
+          .map(
+            (p) => `
+          <article class="work-card">
+            <div class="work-card-media">
+              <div class="work-card-placeholder">${p.year} · ${p.category.toUpperCase()}</div>
+            </div>
+            <div class="work-card-body">
+              <div class="work-card-tags">
+                ${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+              <h3 class="work-card-title">${p.title}</h3>
+              <p class="work-card-desc">${p.description}</p>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+
+      render();
+
+      // Mobile menu
+      const menuToggle = document.getElementById("menuToggle");
+      const nav = document.getElementById("nav");
+      if (menuToggle && nav) {
+        menuToggle.addEventListener("click", () => nav.classList.toggle("open"));
+      }
+    })();
+  </script>
+</body>
+</html>

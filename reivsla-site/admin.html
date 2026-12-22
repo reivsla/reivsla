@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Admin — Reivsla Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Login View -->
+  <div class="admin-wrap" id="loginView">
+    <div class="admin-card">
+      <h1>Admin Girişi</h1>
+      <p>Portföy yönetimine erişmek için giriş yapın.</p>
+      <div class="admin-error" id="loginError">Hatalı kullanıcı adı veya şifre.</div>
+      <form id="loginForm">
+        <div class="form-row">
+          <label for="username">Kullanıcı Adı</label>
+          <input type="text" id="username" name="username" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="form-row">
+          <label for="password">Şifre</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Giriş Yap</button>
+      </form>
+      <p style="margin-top:20px; font-size:0.75rem; color:var(--text-dim);">
+        Demo: <code style="font-family:var(--mono); color:var(--accent);">admin</code> / <code style="font-family:var(--mono); color:var(--accent);">reivsla2025</code>
+      </p>
+      <p style="margin-top:12px;"><a href="index.html" style="font-size:0.85rem; color:var(--text-muted);">← Ana sayfaya dön</a></p>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" style="display:none;">
+    <header class="header scrolled">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">R</span>
+          <span class="logo-text">Reivsla Admin</span>
+        </a>
+        <button class="btn btn-ghost" id="logoutBtn" style="padding:8px 16px; font-size:0.85rem;">Çıkış</button>
+      </div>
+    </header>
+
+    <div class="admin-dashboard">
+      <div class="admin-header">
+        <div>
+          <h1 style="font-size:1.6rem; margin-bottom:4px;">Portföy Yönetimi</h1>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Projeleri ekleyin, düzenleyin veya silin. Değişiklikler tarayıcıda saklanır.</p>
+        </div>
+        <button class="btn btn-primary" id="addProjectBtn">+ Yeni Proje</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Başlık</th>
+              <th>Kategori</th>
+              <th>Yıl</th>
+              <th>Öne Çıkan</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="projectsTable"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:32px; display:flex; gap:12px;">
+        <button class="btn-sm" id="resetBtn">Varsayılana Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h2 id="modalTitle">Yeni Proje</h2>
+      <form id="projectForm">
+        <input type="hidden" id="projectId" />
+        <div class="form-row">
+          <label for="pTitle">Başlık</label>
+          <input type="text" id="pTitle" required />
+        </div>
+        <div class="form-row">
+          <label for="pDesc">Açıklama</label>
+          <textarea id="pDesc" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+          <label for="pTags">Etiketler (virgülle ayırın)</label>
+          <input type="text" id="pTags" placeholder="React, TypeScript, Node" />
+        </div>
+        <div class="form-row">
+          <label for="pCategory">Kategori</label>
+          <select id="pCategory" style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:8px; padding:12px; color:var(--text); font-family:inherit;">
+            <option value="web">Web</option>
+            <option value="design">Design</option>
+            <option value="backend">Backend</option>
+            <option value="mobile">Mobile</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="pYear">Yıl</label>
+          <input type="text" id="pYear" placeholder="2025" />
+        </div>
+        <div class="form-row" style="flex-direction:row; align-items:center; gap:10px;">
+          <input type="checkbox" id="pFeatured" style="width:auto;" />
+          <label for="pFeatured" style="margin:0;">Ana sayfada öne çıkar</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelModal">İptal</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      const AUTH_KEY = "reivsla_admin_auth";
+      const CREDENTIALS = { username: "admin", password: "reivsla2025" };
+
+      const loginView = document.getElementById("loginView");
+      const dashboardView = document.getElementById("dashboardView");
+      const loginForm = document.getElementById("loginForm");
+      const loginError = document.getElementById("loginError");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const projectsTable = document.getElementById("projectsTable");
+      const addProjectBtn = document.getElementById("addProjectBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const modal = document.getElementById("modal");
+      const modalTitle = document.getElementById("modalTitle");
+      const projectForm = document.getElementById("projectForm");
+      const cancelModal = document.getElementById("cancelModal");
+
+      function isAuthenticated() {
+        return sessionStorage.getItem(AUTH_KEY) === "1";
+      }
+
+      function showDashboard() {
+        loginView.style.display = "none";
+        dashboardView.style.display = "block";
+        renderTable();
+      }
+
+      function showLogin() {
+        loginView.style.display = "flex";
+        dashboardView.style.display = "none";
+        sessionStorage.removeItem(AUTH_KEY);
+      }
+
+      if (isAuthenticated()) {
+        showDashboard();
+      }
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document.getElementById("username").value.trim();
+        const p = document.getElementById("password").value;
+        if (u === CREDENTIALS.username && p === CREDENTIALS.password) {
+          sessionStorage.setItem(AUTH_KEY, "1");
+          loginError.style.display = "none";
+          showDashboard();
+        } else {
+          loginError.style.display = "block";
+        }
+      });
+
+      logoutBtn.addEventListener("click", showLogin);
+
+      function renderTable() {
+        const projects = getProjects();
+        projectsTable.innerHTML = projects
+          .map(
+            (p) => `
+          <tr>
+            <td><strong>${escapeHtml(p.title)}</strong></td>
+            <td>${p.category}</td>
+            <td>${p.year || "—"}</td>
+            <td>${p.featured ? "✓" : "—"}</td>
+            <td>
+              <div class="admin-actions">
+                <button class="btn-sm" data-edit="${p.id}">Düzenle</button>
+                <button class="btn-sm btn-danger" data-delete="${p.id}">Sil</button>
+              </div>
+            </td>
+          </tr>
+        `
+          )
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      projectsTable.addEventListener("click", (e) => {
+        const editId = e.target.dataset.edit;
+        const deleteId = e.target.dataset.delete;
+        if (editId) openModal(editId);
+        if (deleteId) {
+          if (confirm("Bu projeyi silmek istediğinize emin misiniz?")) {
+            const projects = getProjects().filter((p) => p.id !== deleteId);
+            saveProjects(projects);
+            renderTable();
+          }
+        }
+      });
+
+      addProjectBtn.addEventListener("click", () => openModal(null));
+
+      resetBtn.addEventListener("click", () => {
+        if (confirm("Tüm değişiklikler silinecek ve varsayılan projelere dönülecek. Emin misiniz?")) {
+          resetProjects();
+          renderTable();
+        }
+      });
+
+      function openModal(id) {
+        const projects = getProjects();
+        const project = id ? projects.find((p) => p.id === id) : null;
+        modalTitle.textContent = project ? "Projeyi Düzenle" : "Yeni Proje";
+        document.getElementById("projectId").value = project ? project.id : "";
+        document.getElementById("pTitle").value = project ? project.title : "";
+        document.getElementById("pDesc").value = project ? project.description : "";
+        document.getElementById("pTags").value = project ? project.tags.join(", ") : "";
+        document.getElementById("pCategory").value = project ? project.category : "web";
+        document.getElementById("pYear").value = project ? project.year : new Date().getFullYear();
+        document.getElementById("pFeatured").checked = project ? !!project.featured : false;
+        modal.classList.add("open");
+      }
+
+      cancelModal.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+
+      projectForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("projectId").value;
+        const title = document.getElementById("pTitle").value.trim();
+        const description = document.getElementById("pDesc").value.trim();
+        const tags = document
+          .getElementById("pTags")
+          .value.split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const category = document.getElementById("pCategory").value;
+        const year = document.getElementById("pYear").value.trim();
+        const featured = document.getElementById("pFeatured").checked;
+
+        let projects = getProjects();
+        if (id) {
+          projects = projects.map((p) =>
+            p.id === id ? { ...p, title, description, tags, category, year, featured } : p
+          );
+        } else {
+          projects.push({
+            id: "p" + Date.now(),
+            title,
+            description,
+            tags,
+            category,
+            year,
+            featured
+          });
+        }
+        saveProjects(projects);
+        modal.classList.remove("open");
+        renderTable();
+      });
+    })();
+  </script>
+</body>
+</html>
